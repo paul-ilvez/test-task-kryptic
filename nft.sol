@@ -21,7 +21,8 @@ contract NFTMarketplace is ERC721URIStorage {
     //The structure to store info about a listed token
     struct ListedToken {
         uint256 tokenId;
-	address payable master;
+	    address payable dev;
+    	address payable master;
         address payable owner;
         address payable seller;
         uint256 price;
@@ -109,14 +110,14 @@ contract NFTMarketplace is ERC721URIStorage {
             true
         );
     }
-    
+
     //This will return all the NFTs currently listed to be sold on the marketplace
     function getAllNFTs() public view returns (ListedToken[] memory) {
         uint nftCount = _tokenIds.current();
         ListedToken[] memory tokens = new ListedToken[](nftCount);
         uint currentIndex = 0;
         uint currentId;
-        //at the moment currentlyListed is true for all, if it becomes false in the future we will 
+        //at the moment currentlyListed is true for all, if it becomes false in the future we will
         //filter out currentlyListed == false over here
         for(uint i=0;i<nftCount;i++)
         {
@@ -128,7 +129,7 @@ contract NFTMarketplace is ERC721URIStorage {
         //the array 'tokens' has the list of all NFTs in the marketplace
         return tokens;
     }
-    
+
     //Returns all the NFTs that the current user is owner or seller in
     function getMyNFTs() public view returns (ListedToken[] memory) {
         uint totalItemCount = _tokenIds.current();
